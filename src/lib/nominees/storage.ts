@@ -98,6 +98,14 @@ export function saveNominee(kind: NomineeKind, slot: NomineeSlot, input: Nominee
 }
 
 /** Gallery name of the most recently saved nominee, to prefill a new slot. */
+/** Frees a slot. Returns false when storage rejected the write. */
+export function deleteNominee(kind: NomineeKind, slot: NomineeSlot): boolean {
+  return writeLocal(
+    NOMINEES_KEY,
+    readNominees().filter((n) => !(n.kind === kind && n.slot === slot)),
+  );
+}
+
 export function suggestedGalleryName(): string {
   const latest = [...readNominees()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
   return latest?.values.galleryName ?? "";

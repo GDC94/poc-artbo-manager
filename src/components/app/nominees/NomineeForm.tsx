@@ -61,7 +61,8 @@ export function NomineeForm({ kind, slot }: { kind: NomineeKind; slot: NomineeSl
     if (existing) {
       setSaved(existing.values);
       setDraft(existing.values);
-      setMode("registered");
+      // The pencil on the slot card links here with #editar to open the saved data ready to change.
+      setMode(window.location.hash === "#editar" ? "editing" : "registered");
     } else {
       setDraft({ galleryName: suggestedGalleryName() });
       setMode("new");

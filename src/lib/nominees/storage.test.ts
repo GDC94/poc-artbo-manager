@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+  deleteNominee,
   fieldError,
   getNominee,
   isNomineeComplete,
@@ -66,6 +67,15 @@ describe("nominees storage", () => {
     expect(all[0].values.fullName).toBe("Ana María Gómez");
     expect(all[0].createdAt).toBe("2026-12-01T10:00:00.000Z");
     expect(all[0].updatedAt).toBe("2026-12-02T10:00:00.000Z");
+  });
+
+  it("deletes only the nominee of the given kind and slot", () => {
+    saveNominee("national", 1, NATIONAL);
+    saveNominee("national", 2, NATIONAL);
+    saveNominee("international", 1, INTERNATIONAL);
+    expect(deleteNominee("national", 1)).toBe(true);
+    expect(getNominee("national", 1)).toBeNull();
+    expect(readNominees().map((n) => `${n.kind}:${n.slot}`).sort()).toEqual(["international:1", "national:2"]);
   });
 
   it("refuses a nominee with a missing required field or a bad email", () => {

@@ -89,6 +89,24 @@ describe("NomineeForm", () => {
     expect(button("Inscribir invitado").disabled).toBe(true);
   });
 
+  it("opens a registered nominee straight in edit mode from the #editar link", async () => {
+    window.location.hash = "#editar";
+    saveNominee("national", 1, {
+      galleryName: "Galería Sur",
+      fullName: "Ana Gómez",
+      documentType: "Pasaporte",
+      documentNumber: "AB123",
+      city: "Medellín",
+      address: "Calle 1",
+      email: "ana@example.com",
+      phone: "+57 300",
+    });
+    renderForm("national");
+    expect(await screen.findByRole("button", { name: "Guardar cambios" })).toBeTruthy();
+    expect(field("Nombre completo del comprador").disabled).toBe(false);
+    window.location.hash = "";
+  });
+
   it("outlines a required field left empty in red, without an error text", () => {
     renderForm("national");
     const name = field("Nombre completo del comprador");
