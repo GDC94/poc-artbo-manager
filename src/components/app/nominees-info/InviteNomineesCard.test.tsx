@@ -15,10 +15,10 @@ describe("InviteNomineesCard", () => {
         "Puedes postular e inscribir a nominados nacionales o internacionales, recuerda que tienes 3 cupos para cada uno y tu galería, debe tener una relación activa con cada uno de ellos.",
       ),
     ).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Inscribe a tus nominados nacionales" }).getAttribute("href")).toBe(
+    expect(screen.getByRole("link", { name: "Nacionales" }).getAttribute("href")).toBe(
       "/tus-nominados/nacionales",
     );
-    expect(screen.getByRole("link", { name: "Inscribe a tus nominados internacionales" }).getAttribute("href")).toBe(
+    expect(screen.getByRole("link", { name: "Internacionales" }).getAttribute("href")).toBe(
       "/tus-nominados/internacionales",
     );
   });

@@ -38,7 +38,7 @@ Branch: `feat/tus-nominados` · Delivery: `ask-on-risk` · Test runner: `pnpm vi
     > Curadores vinculados directamente con la galería.
     > Profesionales de otras galerías.
     > Familiares directos de la galería.
-- **S3** Right column card styled like "¿Tienes dudas?" with title "Inscribe a tus nominados", description "Puedes postular e inscribir a nominados nacionales o internacionales, recuerda que tienes 3 cupos para cada uno y tu galería, debe tener una relación activa con cada uno de ellos." and two buttons: "Inscribe a tus nominados nacionales" and "Inscribe a tus nominados internacionales" (user typed "nscribe"; read as "Inscribe"). Assumption: shown on `/tus-nominados`; below `xl` (rail hidden) the same card renders inline in the page.
+- **S3** Right column card styled like "¿Tienes dudas?" with title "Inscribe a tus nominados", description "Puedes postular e inscribir a nominados nacionales o internacionales, recuerda que tienes 3 cupos para cada uno y tu galería, debe tener una relación activa con cada uno de ellos." and two buttons: "Nacionales" and "Internacionales" (see L6; originally "Inscribe a tus nominados nacionales" / "Inscribe a tus nominados internacionales"). Assumption: shown on `/tus-nominados`; below `xl` (rail hidden) the same card renders inline in the page.
 - **S4** Each button leads to "una ruta donde se van a ver tres cards, una al lado de la otra. cada una correspondera a uno de los [invitados] que la galeria puede inscribir." Routes: `/tus-nominados/nacionales`, `/tus-nominados/internacionales`.
 - **S5** "al presionar cualquiera de esas cards, nos llevara a la pagina con el formulario de inscripcion". Routes: `/tus-nominados/{nacionales|internacionales}/{1|2|3}`. International "Deberia replicarse como invitado 1, invitado 2 e invitado 3." (applied to both kinds).
 - **S6** National form fields, verbatim:
@@ -77,7 +77,7 @@ Branch: `feat/tus-nominados` · Delivery: `ask-on-risk` · Test runner: `pnpm vi
 | T0 | — | inline | done | prior session work committed: efeef46, 899534e, 02c8225 |
 | T1 | S1, S2, S3 | inline (parent) | done | RED→GREEN nav/content/card tests; browser check of /tus-nominados; commit below |
 | T2 | S4–S9 | delegated writer (parallel unit, disjoint surface; user standing request) | done | writer RED→GREEN (storage 9, form 11, slot list 3, download card); parent browser E2E: register intl slot 1 → read-only → edit → list shows name, single record |
-| T3 | all | inline seam check + independent verifier | in progress | full suite 40 files / 269 tests pass; tsc clean after `next typegen`; lint 0 errors |
+| T3 | all | inline seam check + independent verifier | done | 40 files / 269 tests; tsc clean; lint 0 errors; build OK with all /tus-nominados routes; verifier: S1–S9 met, SupportCard/ArticleBody unchanged for existing callers, 6/6 storage probes |
 
 ## Log
 
@@ -85,3 +85,5 @@ Branch: `feat/tus-nominados` · Delivery: `ask-on-risk` · Test runner: `pnpm vi
 - L2: Route decision — T1 inline (article page, nav, rail card are small and already understood); T2 delegated as an independent unit with a disjoint edit surface, run in parallel.
 - L3: T2 writer choices accepted: export has one column per distinct field label (national and international residence/phone labels are separate columns), selects only valid with a listed option, "Cancelar" uses `variant="neutral"`, storage error toast "No se pudieron guardar los datos del invitado en este navegador". Nominee values are stored under `values` in `artbo:nominees:v1`; the old `artbo:registrations:v1` data is no longer read (demo data).
 - L4: Running count ~1.9k changed lines; PR slicing strategy still to ask the user before any PR.
+- L5 (2026-12-03, user, verbatim): "no me gusta esto [Image #15], pero no tenemos mas espacio a lo ancho, como lo podemos resolver" — the two rail buttons wrap to two lines. Measured: 147px of text room; "Inscribe a tus nominados internacionales" needs 238px, "Nominados internacionales" 158px, "Inscribir internacionales" 138px, "Internacionales" 88px. Awaiting the user's choice of labels.
+- L6 (2026-12-03, user, verbatim): "si" — accepted shortening the rail buttons to "Nacionales" / "Internacionales"; both now render on one line (36px, same as "Enviar Mail").
