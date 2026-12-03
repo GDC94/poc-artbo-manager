@@ -2,8 +2,6 @@ import { Suspense } from "react";
 
 import { ParticipantFormPage } from "@/components/app/admin/ParticipantFormPage";
 
-export const metadata = { title: "Editar perfil · ARTBO" };
-
 export const instant = false;
 
 async function Edit({ params }: Pick<PageProps<"/admin/participantes/[id]/editar">, "params">) {

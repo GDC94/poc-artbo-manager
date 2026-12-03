@@ -94,7 +94,7 @@ export function NotificationsPanel({ items, now, onSelect, onMarkAllRead }: Prop
                 aria-selected={filter === chip.value}
                 onClick={() => setFilter(chip.value)}
                 className={cn(
-                  "rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071e3]",
+                  "rounded-full px-3 py-1.5 text-xs font-normal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071e3]",
                   filter === chip.value
                     ? "bg-white text-black"
                     : "bg-white/[0.06] text-neutral-400 hover:bg-white/[0.1]",

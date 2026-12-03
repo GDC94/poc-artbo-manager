@@ -87,7 +87,7 @@ function ProfileTab({ participant }: { participant: Participant }) {
         asChild
         variant="secondary"
         shape="pill"
-        className="mt-8 h-11 w-full text-[12px] font-bold sm:w-[171px] lg:mt-9 lg:h-[33px]"
+        className="mt-8 h-11 w-full text-[12px] sm:w-[171px] lg:mt-9 lg:h-[33px]"
       >
         <Link href={`/admin/participantes/${participant.id}/editar`}>Editar perfil</Link>
       </Button>

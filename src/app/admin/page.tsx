@@ -1,8 +1,6 @@
 import { AdminHome } from "@/components/app/admin/AdminHome";
 import { PageGreeting } from "@/components/app/layouts/PageGreeting";
 
-export const metadata = { title: "Administración · ARTBO" };
-
 export default function AdminPage() {
   return (
     <>

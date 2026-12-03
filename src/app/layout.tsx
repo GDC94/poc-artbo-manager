@@ -6,8 +6,15 @@ import { helveticaNeue } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ARTBO · Área privada del participante",
+  title: "ARTBO | Área privada",
   description: "Espacio privado de demostración para participantes de ARTBO.",
+  // Same favicon pair as the ARTBO site: black wordmark for light browser chrome, white for dark.
+  icons: {
+    icon: [
+      { url: "/favicon-light.png", type: "image/png", media: "(prefers-color-scheme: light)" },
+      { url: "/favicon-dark.png", type: "image/png", media: "(prefers-color-scheme: dark)" },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

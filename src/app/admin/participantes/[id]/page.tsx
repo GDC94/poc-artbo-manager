@@ -2,8 +2,6 @@ import { Suspense } from "react";
 
 import { ParticipantDetail } from "@/components/app/admin/ParticipantDetail";
 
-export const metadata = { title: "Participante · ARTBO" };
-
 /** Participants live in the browser, so ids are resolved on the client; the route renders on demand. */
 export const instant = false;
 

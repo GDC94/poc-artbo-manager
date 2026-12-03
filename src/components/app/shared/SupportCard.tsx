@@ -52,9 +52,10 @@ export type SupportCardAction = {
 type SupportCardProps = {
   variant?: SupportCardVariant;
   title: string;
-  description: string;
-  /** Omitted entirely when there's no CTA to show. */
-  action?: SupportCardAction;
+  /** Omitted for cards that are just a title and a call to action. */
+  description?: string;
+  /** Omitted entirely when there's no CTA to show; an array stacks several CTAs. */
+  action?: SupportCardAction | SupportCardAction[];
   /** Extra content rendered between the description and the call to action. */
   children?: ReactNode;
   className?: string;
@@ -74,7 +75,7 @@ export function SupportCard({
   // a 2px outline instead of Button's 1px ring.
   const ctaVariant = variant === "light" ? "black" : "secondary";
   const ctaClassName = cn(
-    "w-full font-bold",
+    "w-full",
     variant === "light" && "h-9 text-[13px]",
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-0",
     focusOutline[variant],
@@ -92,42 +93,64 @@ export function SupportCard({
         >
           {title}
         </h3>
-        <p
-          className={cn(
-            "text-xs leading-4",
-            variant === "light" && "text-[13px] font-normal leading-[17px]",
-          )}
-        >
-          {description}
-        </p>
+        {description ? (
+          <p
+            className={cn(
+              "text-xs leading-4",
+              variant === "light" && "text-[13px] font-normal leading-[17px]",
+            )}
+          >
+            {description}
+          </p>
+        ) : null}
       </div>
 
       {children}
 
-      {action ? (
-        action.href ? (
-          <Button asChild variant={ctaVariant} size="sm" shape="pill" className={ctaClassName}>
-            {action.external ? (
-              <a href={action.href} target="_blank" rel="noopener noreferrer">
-                {action.label}
-              </a>
-            ) : (
-              <Link href={action.href}>{action.label}</Link>
-            )}
-          </Button>
-        ) : (
-          <Button
-            type="button"
-            variant={ctaVariant}
-            size="sm"
-            shape="pill"
-            className={ctaClassName}
-            onClick={action.onClick}
-          >
-            {action.label}
-          </Button>
-        )
+      {Array.isArray(action) ? (
+        <div className="flex flex-col gap-2">
+          {action.map((item) => (
+            <SupportCardCta
+              key={item.label}
+              action={item}
+              variant={ctaVariant}
+              // Stacked CTAs carry longer labels; let them wrap inside the 213px rail.
+              className={cn(ctaClassName, "h-auto min-h-9 whitespace-normal py-2 text-center")}
+            />
+          ))}
+        </div>
+      ) : action ? (
+        <SupportCardCta action={action} variant={ctaVariant} className={ctaClassName} />
       ) : null}
     </div>
+  );
+}
+
+function SupportCardCta({
+  action,
+  variant,
+  className,
+}: {
+  action: SupportCardAction;
+  variant: "black" | "secondary";
+  className: string;
+}) {
+  if (action.href) {
+    return (
+      <Button asChild variant={variant} size="sm" shape="pill" className={className}>
+        {action.external ? (
+          <a href={action.href} target="_blank" rel="noopener noreferrer">
+            {action.label}
+          </a>
+        ) : (
+          <Link href={action.href}>{action.label}</Link>
+        )}
+      </Button>
+    );
+  }
+  return (
+    <Button type="button" variant={variant} size="sm" shape="pill" className={className} onClick={action.onClick}>
+      {action.label}
+    </Button>
   );
 }

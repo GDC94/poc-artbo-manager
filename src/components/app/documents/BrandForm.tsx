@@ -243,6 +243,7 @@ function BrandFormFields({
 
       <div className="pt-6">
         <Button
+          variant="secondary"
           size="lg"
           shape="pill"
           className="h-12 w-full sm:w-[250px]"

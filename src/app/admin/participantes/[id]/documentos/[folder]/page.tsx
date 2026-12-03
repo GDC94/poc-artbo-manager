@@ -2,8 +2,6 @@ import { Suspense } from "react";
 
 import { ParticipantFolder } from "@/components/app/admin/ParticipantFolder";
 
-export const metadata = { title: "Documentos del participante · ARTBO" };
-
 export const instant = false;
 
 async function Folder({ params }: Pick<PageProps<"/admin/participantes/[id]/documentos/[folder]">, "params">) {
