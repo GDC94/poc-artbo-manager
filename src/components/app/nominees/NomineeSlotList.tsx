@@ -107,7 +107,7 @@ function SlotCard({
 
   return (
     <li className="relative flex h-full min-h-[148px] flex-col justify-between gap-6 rounded-xl border border-white/10 bg-[#0f0f10] p-4 transition-colors hover:border-white/25 sm:p-5">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-center justify-between gap-3">
         <h3 className="text-lg font-medium leading-snug text-white">
           {/* The ::after stretches this link over the whole card; the action buttons sit above it. */}
           <Link
