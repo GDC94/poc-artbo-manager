@@ -15,12 +15,6 @@ export function generateStaticParams() {
   return listArticleSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/articulos/[slug]">) {
-  const { slug } = await params;
-  const article = getArticleBySlug(slug);
-  return { title: article ? `${article.title} · ARTBO` : "ARTBO" };
-}
-
 export default async function ArticlePage({ params }: PageProps<"/articulos/[slug]">) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);

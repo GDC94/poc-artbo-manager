@@ -1,8 +1,6 @@
 import { PageGreeting } from "@/components/app/layouts/PageGreeting";
 import { ProfileForm } from "@/components/app/profile/ProfileForm";
 
-export const metadata = { title: "Perfil · ARTBO" };
-
 export default function ProfilePage() {
   return (
     <>

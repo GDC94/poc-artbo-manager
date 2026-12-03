@@ -1,8 +1,6 @@
 import { PageGreeting } from "@/components/app/layouts/PageGreeting";
 import { ParticipantBrandForm } from "@/components/app/documents/ParticipantBrandForm";
 
-export const metadata = { title: "Documentos de ARTBO · ARTBO" };
-
 export default function DocumentsPage() {
   return (
     <>
