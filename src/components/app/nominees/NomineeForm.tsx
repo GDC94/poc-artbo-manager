@@ -33,6 +33,7 @@ import {
   isNomineeComplete,
   sanitizePhone,
   saveNominee,
+  REQUIRED_MESSAGE,
   suggestedGalleryName,
 } from "@/lib/nominees/storage";
 import { cn } from "@/lib/utils";
@@ -100,6 +101,9 @@ export function NomineeForm({ kind, slot }: { kind: NomineeKind; slot: NomineeSl
     const id = `nominee-${field.name}`;
     const value = draft[field.name] ?? "";
     const error = touched[field.name] ? fieldError(kind, field.name, value) : null;
+    // An empty required field is flagged by its red outline alone; only other errors (an invalid email) get a text.
+    const message = error && error !== REQUIRED_MESSAGE ? error : null;
+    const touch = () => setTouched((current) => ({ ...current, [field.name]: true }));
     const labelContent = (
       <>
         {field.label}
@@ -111,18 +115,28 @@ export function NomineeForm({ kind, slot }: { kind: NomineeKind; slot: NomineeSl
       const labelId = `${id}-label`;
       return (
         <FormField key={field.name} label={<span id={labelId}>{labelContent}</span>}>
-          <MotionSelect value={value} onValueChange={(v) => patch(field.name, v)} disabled={locked}>
-            <MotionSelectTrigger aria-labelledby={labelId} className={cn(FIELD_BOX_CLASSNAME, LOCKED_CLASSNAME)}>
-              <MotionSelectValue placeholder="Selecciona una opción" />
-            </MotionSelectTrigger>
-            <MotionSelectContent>
-              {field.options?.map((option) => (
-                <MotionSelectItem key={option} value={option}>
-                  {option}
-                </MotionSelectItem>
-              ))}
-            </MotionSelectContent>
-          </MotionSelect>
+          {/* The select is touched once focus leaves it entirely (its panel renders inside this wrapper). */}
+          <div
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) touch();
+            }}
+          >
+            <MotionSelect value={value} onValueChange={(v) => patch(field.name, v)} disabled={locked}>
+              <MotionSelectTrigger
+                aria-labelledby={labelId}
+                className={cn(FIELD_BOX_CLASSNAME, error && "border-destructive", LOCKED_CLASSNAME)}
+              >
+                <MotionSelectValue placeholder="Selecciona una opción" />
+              </MotionSelectTrigger>
+              <MotionSelectContent>
+                {field.options?.map((option) => (
+                  <MotionSelectItem key={option} value={option}>
+                    {option}
+                  </MotionSelectItem>
+                ))}
+              </MotionSelectContent>
+            </MotionSelect>
+          </div>
         </FormField>
       );
     }
@@ -141,14 +155,14 @@ export function NomineeForm({ kind, slot }: { kind: NomineeKind; slot: NomineeSl
           required={field.required}
           aria-required={field.required || undefined}
           aria-invalid={error !== null}
-          aria-describedby={error ? `${id}-error` : undefined}
+          aria-describedby={message ? `${id}-error` : undefined}
           onChange={(e) => patch(field.name, field.input === "tel" ? sanitizePhone(e.target.value) : e.target.value)}
-          onBlur={() => setTouched((current) => ({ ...current, [field.name]: true }))}
-          className={cn(FIELD_BOX_CLASSNAME, LOCKED_CLASSNAME)}
+          onBlur={touch}
+          className={cn(FIELD_BOX_CLASSNAME, error && "border-destructive", LOCKED_CLASSNAME)}
         />
-        {error ? (
+        {message ? (
           <p id={`${id}-error`} className="text-xs text-destructive">
-            {error}
+            {message}
           </p>
         ) : null}
       </FormField>

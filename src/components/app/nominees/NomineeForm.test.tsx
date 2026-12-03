@@ -89,14 +89,33 @@ describe("NomineeForm", () => {
     expect(button("Inscribir invitado").disabled).toBe(true);
   });
 
-  it("flags a required field left empty after the user leaves it", () => {
+  it("outlines a required field left empty in red, without an error text", () => {
     renderForm("national");
     const name = field("Nombre completo del comprador");
     expect(name.getAttribute("aria-invalid")).toBe("false");
+    expect(name.className).not.toContain("border-destructive");
     fireEvent.blur(name);
     expect(name.getAttribute("aria-invalid")).toBe("true");
-    expect(name.getAttribute("aria-describedby")).toBeTruthy();
-    expect(screen.getByText("Completa este campo")).toBeTruthy();
+    expect(name.className).toContain("border-destructive");
+    expect(name.getAttribute("aria-describedby")).toBeNull();
+    expect(screen.queryByText("Completa este campo")).toBeNull();
+  });
+
+  it("outlines a required select left empty in red", () => {
+    renderForm("national");
+    const trigger = screen.getByRole("combobox", { name: /Tipo de documento/ });
+    expect(trigger.className).not.toContain("border-destructive");
+    fireEvent.focusOut(trigger, { relatedTarget: null });
+    expect(trigger.className).toContain("border-destructive");
+    choose("Tipo de documento", "Pasaporte");
+    expect(trigger.className).not.toContain("border-destructive");
+  });
+
+  it("does not outline an optional international select left empty", () => {
+    renderForm("international");
+    const trigger = screen.getByRole("combobox", { name: /Tipo de documento/ });
+    fireEvent.focusOut(trigger, { relatedTarget: null });
+    expect(trigger.className).not.toContain("border-destructive");
   });
 
   it("keeps letters out of the phone field", () => {
