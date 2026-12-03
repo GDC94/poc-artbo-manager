@@ -4,6 +4,7 @@ import { User } from "lucide-react";
 import { useState } from "react";
 
 import { CARD_SURFACE_CLASSNAME } from "@/components/app/shared/cardSurface";
+import { FormField as Field, FormSection as Section } from "@/components/app/shared/FormLayout";
 import { FIELD_BOX_CLASSNAME } from "@/components/app/shared/fieldFocus";
 import {
   MotionSelect,
@@ -16,52 +17,11 @@ import { Input as MotionInput } from "@/components/motion/input";
 import { MorphingModal } from "@/components/motion/morphing-modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useToast } from "@/components/app/shared/ToastProvider";
 import { JOB_FUNCTIONS, JOB_TITLES } from "@/lib/mock/user";
 import { getInitials } from "@/lib/profile/initials";
 import { type Profile, useProfile } from "@/lib/profile/store";
 import { cn } from "@/lib/utils";
-
-function Field({ label, htmlFor, children }: { label: string; htmlFor?: string; children: React.ReactNode }) {
-  return (
-    <div className="space-y-2">
-      <Label htmlFor={htmlFor} className="text-[13px] font-normal tracking-[-0.12px] text-white/60">
-        {label}
-      </Label>
-      {children}
-    </div>
-  );
-}
-
-function Section({
-  label,
-  children,
-  centered = false,
-}: {
-  label: string;
-  children: React.ReactNode;
-  centered?: boolean;
-}) {
-  return (
-    <div
-      className={cn(
-        "grid grid-cols-1 gap-4 py-6 md:grid-cols-[200px_1fr] md:gap-8",
-        centered && "md:items-center",
-      )}
-    >
-      <div
-        className={cn(
-          "text-base font-normal tracking-[-0.374px] text-white md:text-[17px]",
-          !centered && "md:pt-1.5",
-        )}
-      >
-        {label}
-      </div>
-      <div className="space-y-4">{children}</div>
-    </div>
-  );
-}
 
 const LINK_BUTTON = "min-h-10 text-xs lg:min-h-0";
 
@@ -282,6 +242,7 @@ function ProfileFormFields({ initial }: { initial: Profile }) {
 
       <div className="flex justify-end pt-6">
         <Button
+          variant="secondary"
           onClick={handleSave}
           disabled={!canSave}
           className="h-11 w-full rounded-full px-8 sm:w-auto"

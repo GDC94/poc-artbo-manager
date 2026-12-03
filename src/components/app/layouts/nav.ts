@@ -1,4 +1,4 @@
-import { Briefcase, CircleCheck, House, type LucideIcon } from "lucide-react";
+import { Briefcase, CircleCheck, House, type LucideIcon, Users } from "lucide-react";
 
 export type NavItem = {
   label: string;
@@ -22,6 +22,13 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/documentos",
     icon: CircleCheck,
     match: ["/documentos"],
+    section: "Organiza tu participación",
+  },
+  {
+    label: "Participantes",
+    href: "/participantes",
+    icon: Users,
+    match: ["/participantes"],
     section: "Organiza tu participación",
   },
   { label: "Perfil", href: "/perfil", icon: Briefcase, match: ["/perfil"], section: "Tu espacio" },

@@ -52,7 +52,8 @@ export type SupportCardAction = {
 type SupportCardProps = {
   variant?: SupportCardVariant;
   title: string;
-  description: string;
+  /** Omitted for cards that are just a title and a call to action. */
+  description?: string;
   /** Omitted entirely when there's no CTA to show. */
   action?: SupportCardAction;
   /** Extra content rendered between the description and the call to action. */
@@ -74,7 +75,7 @@ export function SupportCard({
   // a 2px outline instead of Button's 1px ring.
   const ctaVariant = variant === "light" ? "black" : "secondary";
   const ctaClassName = cn(
-    "w-full font-bold",
+    "w-full",
     variant === "light" && "h-9 text-[13px]",
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-0",
     focusOutline[variant],
@@ -92,14 +93,16 @@ export function SupportCard({
         >
           {title}
         </h3>
-        <p
-          className={cn(
-            "text-xs leading-4",
-            variant === "light" && "text-[13px] font-normal leading-[17px]",
-          )}
-        >
-          {description}
-        </p>
+        {description ? (
+          <p
+            className={cn(
+              "text-xs leading-4",
+              variant === "light" && "text-[13px] font-normal leading-[17px]",
+            )}
+          >
+            {description}
+          </p>
+        ) : null}
       </div>
 
       {children}
