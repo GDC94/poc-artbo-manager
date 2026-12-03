@@ -21,7 +21,7 @@ function downloadFile(bytes: Uint8Array<ArrayBuffer>, filename: string, type: st
   setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
-/** Admin right-rail card: exports every registered national and international nominee as an .xlsx file. */
+/** Admin right-rail card (light, to stand apart from the dark "Crea un nuevo perfil" above): exports every registered nominee as an .xlsx file. */
 export function ParticipantsDownloadCard() {
   const { toast } = useToast();
 
@@ -37,7 +37,7 @@ export function ParticipantsDownloadCard() {
 
   return (
     <SupportCard
-      variant="dark"
+      variant="light"
       title="Descargar información de los participantes"
       action={{ label: "Descargar", onClick: handleDownload }}
     />

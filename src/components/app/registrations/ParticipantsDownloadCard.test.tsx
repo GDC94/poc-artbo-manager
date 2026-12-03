@@ -40,6 +40,14 @@ describe("ParticipantsDownloadCard", () => {
     expect(screen.getByRole("button", { name: "Descargar" })).toBeTruthy();
   });
 
+  it("uses the light card (black text, black button) to stand apart from the dark card above", () => {
+    renderCard();
+    const card = screen.getByText("Descargar información de los participantes").closest("div.rounded-\\[7px\\]") as HTMLElement;
+    expect(card.className).toContain("bg-[#eee]");
+    expect(card.className).toContain("text-black");
+    expect(screen.getByRole("button", { name: "Descargar" }).className).toContain("bg-black");
+  });
+
   it("downloads an xlsx with every national and international nominee", async () => {
     saveNominee("national", 1, {
       galleryName: "Galería Sur",
