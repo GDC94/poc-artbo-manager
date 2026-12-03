@@ -96,7 +96,7 @@ export function RequirementsCatalog() {
               classNames={{ field: "rounded-lg bg-background border-input" }}
             />
             <div className="flex flex-col gap-2">
-              <Button type="submit" shape="pill" className="w-full">
+              <Button type="submit" variant="secondary" shape="pill" className="w-full">
                 Guardar
               </Button>
               <Button type="button" variant="destructive" shape="pill" className="w-full" onClick={reset}>

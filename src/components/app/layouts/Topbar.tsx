@@ -55,7 +55,7 @@ export function Topbar({ onMenuToggle }: Props) {
           <button
             type="button"
             aria-label="Cambiar de vista"
-            className="relative grid size-10 place-items-center lg:size-[34px] overflow-hidden rounded-full bg-white text-xs font-medium text-black outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071e3]"
+            className="relative grid size-10 place-items-center lg:size-[34px] overflow-hidden rounded-full bg-white text-xs font-normal text-black outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071e3]"
           >
             {initials}
           </button>
