@@ -120,7 +120,7 @@ function SlotCard({
         {loading ? null : (
           <span
             className={cn(
-              "shrink-0 rounded-full border px-2 py-0.5 text-xs",
+              "shrink-0 rounded-full border px-3 py-0.5 text-xs",
               nominee ? "border-white bg-white text-black" : "border-white/15 text-white/55",
             )}
           >
@@ -129,12 +129,12 @@ function SlotCard({
         )}
       </div>
 
-      <div className="flex items-end justify-between gap-3">
-        {/* nbsp keeps the row height while the slot is free or still loading. */}
+      <div className="flex items-center justify-between gap-3">
+        {/* nbsp keeps the row height while the slot is free or still loading. Icons sit -mr-2 so the trash glyph lines up with the tag above. */}
         <p className="min-w-0 truncate text-[13px] text-white/85">
           {nominee ? toNameCase(nominee.values.fullName ?? "") : " "}
         </p>
-        <div className="relative z-10 flex shrink-0 gap-1">
+        <div className="relative z-10 -mr-2 flex shrink-0 gap-1">
           {nominee ? (
             <Button asChild variant="ghost" size="icon-sm" shape="pill" aria-label={`Editar ${label}`}>
               <Link href={`${href}#editar`}>
