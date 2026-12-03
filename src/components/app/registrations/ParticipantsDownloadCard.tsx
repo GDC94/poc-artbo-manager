@@ -3,7 +3,7 @@
 import { SupportCard } from "@/components/app/shared/SupportCard";
 import { useToast } from "@/components/app/shared/ToastProvider";
 import { buildXlsx, XLSX_MIME_TYPE } from "@/lib/export/xlsx";
-import { readRegistrations, registrationRows } from "@/lib/registrations/storage";
+import { nomineeRows, readNominees } from "@/lib/nominees/storage";
 
 function todayStamp(): string {
   const d = new Date();
@@ -21,17 +21,17 @@ function downloadFile(bytes: Uint8Array<ArrayBuffer>, filename: string, type: st
   setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
-/** Admin right-rail card: exports every national and international sign-up as an .xlsx file. */
+/** Admin right-rail card: exports every registered national and international nominee as an .xlsx file. */
 export function ParticipantsDownloadCard() {
   const { toast } = useToast();
 
   function handleDownload() {
-    const registrations = readRegistrations();
-    if (registrations.length === 0) {
+    const nominees = readNominees();
+    if (nominees.length === 0) {
       toast("Todavía no hay participantes inscritos", "error");
       return;
     }
-    const bytes = buildXlsx(registrationRows(registrations), "Participantes");
+    const bytes = buildXlsx(nomineeRows(nominees), "Nominados");
     downloadFile(bytes, `participantes-artbo-${todayStamp()}.xlsx`, XLSX_MIME_TYPE);
   }
 
