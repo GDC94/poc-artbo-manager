@@ -25,10 +25,10 @@ export const NAV_ITEMS: NavItem[] = [
     section: "Organiza tu participación",
   },
   {
-    label: "Participantes",
-    href: "/participantes",
+    label: "Tus Nominados",
+    href: "/tus-nominados",
     icon: Users,
-    match: ["/participantes"],
+    match: ["/tus-nominados"],
     section: "Organiza tu participación",
   },
   { label: "Perfil", href: "/perfil", icon: Briefcase, match: ["/perfil"], section: "Tu espacio" },
@@ -56,6 +56,11 @@ export function getNavItems(pathname: string): NavItem[] {
 /** Admin create/edit forms show the "¿Tienes dudas?" card instead of "Crea un nuevo perfil". */
 export function isParticipantFormPath(pathname: string): boolean {
   return pathname === "/admin/participantes/nuevo" || /^\/admin\/participantes\/[^/]+\/editar$/.test(pathname);
+}
+
+/** The Programa Nominados post swaps the rail's "¿Tienes dudas?" card for "Inscribe a tus nominados". */
+export function isNomineesInfoPath(pathname: string): boolean {
+  return pathname === "/tus-nominados";
 }
 
 export function isNavItemActive(pathname: string, item: NavItem): boolean {

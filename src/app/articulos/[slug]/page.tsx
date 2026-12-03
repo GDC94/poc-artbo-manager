@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
+import { ArticleBody } from "@/components/app/articles/ArticleBody";
 import { ArticleReveal } from "@/components/app/articles/ArticleReveal";
 import { ArticleSources } from "@/components/app/articles/ArticleSources";
-import { ArticleToc } from "@/components/app/articles/ArticleToc";
 import { PageGreeting } from "@/components/app/layouts/PageGreeting";
 import { Breadcrumb } from "@/components/app/shared/Breadcrumb";
 import { formatArticleDate, getArticleBySlug, listArticleSlugs } from "@/lib/mock/articles";
@@ -52,34 +52,9 @@ export default async function ArticlePage({ params }: PageProps<"/articulos/[slu
           />
         </div>
 
-        <div className="mt-6 grid gap-6 lg:mt-8 lg:gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)]">
-          <aside className="min-w-0">
-            <ArticleToc sections={article.sections.map(({ id, heading }) => ({ id, heading }))} />
-          </aside>
-
-          <div className="min-w-0 space-y-9">
-            {article.sections.map((section) => (
-              <section key={section.id} id={section.id} className="scroll-mt-4">
-                <h2 className="text-[15px] font-semibold text-white">{section.heading}</h2>
-                <div className="mt-3 space-y-3 text-[13px] leading-relaxed text-white/85">
-                  {section.blocks.map((block, index) =>
-                    block.type === "p" ? (
-                      <p key={index}>{block.text}</p>
-                    ) : (
-                      <ul key={index} className="list-disc space-y-1 pl-5">
-                        {block.items.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    ),
-                  )}
-                </div>
-              </section>
-            ))}
-
-            {article.sources.length > 0 ? <ArticleSources sources={article.sources} /> : null}
-          </div>
-        </div>
+        <ArticleBody sections={article.sections}>
+          {article.sources.length > 0 ? <ArticleSources sources={article.sources} /> : null}
+        </ArticleBody>
       </article>
     </ArticleReveal>
   );
